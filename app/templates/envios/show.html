@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Detalle del envío</h2>
+
+{% if envio.filename %}
+  <img src="/assets/images/{{ envio.filename }}" style="max-width:400px;"><br><br>
+{% else %}
+  <p>(Sin imagen)</p>
+{% endif %}
+
+<ul>
+  <li><b>ID:</b> {{ envio.id }}</li>
+  <li><b>Código:</b> {{ envio.codigo }}</li>
+  <li><b>Destinatario:</b> {{ envio.destinatario }}</li>
+  <li><b>Ciudad:</b> {{ envio.ciudad }}</li>
+  <li><b>Estado:</b> {{ envio.estado }}</li>
+  <li><b>Fecha:</b> {{ envio.fecha }}</li>
+</ul>
+
+<p><a href="/envios/">Volver a la lista</a></p>
+{% endblock %}

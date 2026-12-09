@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Crear envío</h2>
+
+<form method="POST" action="/envios/" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label>Código:</label><br>
+  <input type="text" name="codigo" required><br><br>
+
+  <label>Destinatario:</label><br>
+  <input type="text" name="destinatario" required><br><br>
+
+  <label>Ciudad:</label><br>
+  <input type="text" name="ciudad" required><br><br>
+
+  <label>Estado:</label><br>
+  <select name="estado" required>
+    <option value="Preparado">Preparado</option>
+    <option value="En tránsito">En tránsito</option>
+    <option value="En reparto">En reparto</option>
+    <option value="Entregado">Entregado</option>
+  </select><br><br>
+
+  <label>Fecha (YYYY-MM-DD):</label><br>
+  <input type="date" name="fecha" placeholder="2026-02-23" required><br><br>
+
+  <label>Imagen:</label><br>
+  <input type="file" name="imagen" accept="image/*"><br><br>
+
+  <button type="submit">Crear</button>
+
+</form>
+
+<p><a href="/envios/">Volver a la lista</a></p>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="caja">
+    <h1>ControlPack</h1>
+    <h2>Tu sistema sencillo de seguimiento y envío de paquetes</h2>
+
+    <p>
+        ControlPack es una aplicación web orientada a la gestión y seguimiento de envíos de paquetes.
+        Permite registrar nuevos envíos y consultar su estado en cada fase del proceso, desde la preparación
+        hasta la entrega final. La plataforma está diseñada para ofrecer una forma sencilla y organizada de
+        controlar los paquetes, facilitando el acceso a la información más relevante de cada envío.
+    </p>
+</div>
+
+<div class="caja">
+    <h2>Estados de los envíos</h2>
+
+    <div class="galeria-grid">
+        <div>
+            <img src="/public/img/paquete1.jpg" alt="Paquete preparado">
+            <p>Preparado</p>
+        </div>
+
+        <div>
+            <img src="/public/img/paquete2.jpg" alt="Paquete en tránsito">
+            <p>En tránsito</p>
+        </div>
+
+        <div>
+            <img src="/public/img/paquete3.jpg" alt="Paquete en reparto">
+            <p>En reparto</p>
+        </div>
+
+        <div>
+            <img src="/public/img/paquete4.jpg" alt="Paquete entregado">
+            <p>Entregado</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

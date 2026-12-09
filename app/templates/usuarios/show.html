@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Detalle del usuario</h2>
+
+<ul>
+  <li><b>ID:</b> {{ usuario.id }}</li>
+  <li><b>Username:</b> {{ usuario.username }}</li>
+  <li><b>Email:</b> {{ usuario.email }}</li>
+  <li><b>Role:</b> {{ usuario.role }}</li>
+</ul>
+
+<p><a href="/usuarios/">Volver a la lista</a></p>
+{% endblock %}

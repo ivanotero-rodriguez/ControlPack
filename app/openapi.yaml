@@ -1,0 +1,213 @@
+openapi: 3.0.0
+info:
+  title: ControlPack API
+  version: 1.0.0
+  description: Gestión de envíos con HTTP Basic. Cada usuario accede a sus envíos;
+    el administrador accede a todos. Fuera de localhost, utilizar HTTPS.
+servers:
+- url: /
+security:
+- basicAuth: []
+paths:
+  /api/v1/envios:
+    get:
+      summary: Listar los envíos accesibles
+      responses:
+        '200':
+          description: Lista de envíos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EnvioResponse'
+        '401': &id001
+          description: Faltan credenciales o no son válidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear un envío propio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnvioCreate'
+      responses:
+        '201':
+          description: Envío creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnvioResponse'
+        '400': &id002
+          description: Datos o JSON no válidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': *id001
+        '409': &id005
+          description: Código de envío duplicado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415': &id006
+          description: Se requiere application/json
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/envios/{envio_id}:
+    parameters:
+    - in: path
+      name: envio_id
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Consultar un envío con información meteorológica
+      responses:
+        '200':
+          description: Envío encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnvioEnrichedResponse'
+        '401': *id001
+        '403': &id003
+          description: No tienes permiso para este envío
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404': &id004
+          description: Envío no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Actualizar campos de un envío; los omitidos se conservan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnvioUpdate'
+      responses:
+        '200':
+          description: Envío actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnvioResponse'
+        '400': *id002
+        '401': *id001
+        '403': *id003
+        '404': *id004
+        '409': *id005
+        '415': *id006
+    delete:
+      summary: Eliminar un envío y sus imágenes
+      responses:
+        '200':
+          description: Envío eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '401': *id001
+        '403': *id003
+        '404': *id004
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+      description: Email y contraseña de una cuenta existente
+  schemas:
+    EnvioCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - codigo
+      - destinatario
+      - ciudad
+      - estado
+      - fecha
+      properties: &id007
+        codigo: &id008
+          type: string
+          pattern: ^CP
+          minLength: 3
+          maxLength: 50
+          example: CP001
+        destinatario: &id009
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Cliente de ejemplo
+        ciudad: &id010
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Madrid
+        estado: &id011
+          type: string
+          enum:
+          - Preparado
+          - En tránsito
+          - En reparto
+          - Entregado
+        fecha: &id012
+          type: string
+          format: date
+          example: '2026-03-01'
+    EnvioUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties: *id007
+    EnvioResponse:
+      type: object
+      properties:
+        codigo: *id008
+        destinatario: *id009
+        ciudad: *id010
+        estado: *id011
+        fecha: *id012
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: string
+          readOnly: true
+        filename:
+          type: string
+          nullable: true
+          readOnly: true
+    EnvioEnrichedResponse:
+      allOf:
+      - $ref: '#/components/schemas/EnvioResponse'
+      - type: object
+        properties:
+          weather:
+            type: object
+            nullable: true
+            additionalProperties: true
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        detalles:
+          type: array
+          items:
+            type: object

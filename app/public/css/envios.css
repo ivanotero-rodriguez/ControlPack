@@ -1,0 +1,45 @@
+table{
+    border-collapse: collapse;
+    width: 60%;
+}
+
+th, td{
+    border:1px solid black;
+    padding:10px;
+}
+
+th{
+    background-color:#0077cc;
+    color:white;
+}
+
+.boton{
+    display:inline-block;
+    margin-bottom:15px;
+    padding:10px;
+    background-color:green;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.galeria-grid{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:20px;
+}
+
+.galeria-grid div{
+    background-color:#0077cc;
+    color:white;
+    padding:40px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.galeria-grid img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}

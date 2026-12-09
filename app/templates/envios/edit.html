@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Editar envío</h2>
+
+{% if envio.filename %}
+  <p>Imagen actual:</p>
+  <img src="/assets/images/{{ envio.filename }}" width="200"><br><br>
+{% endif %}
+
+<form method="POST" action="/envios/{{ envio.id }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label>Código:</label><br>
+  <input type="text" name="codigo" value="{{ envio.codigo }}" required><br><br>
+
+  <label>Destinatario:</label><br>
+  <input type="text" name="destinatario" value="{{ envio.destinatario }}" required><br><br>
+
+  <label>Ciudad:</label><br>
+  <input type="text" name="ciudad" value="{{ envio.ciudad }}" required><br><br>
+
+  <label>Estado:</label><br>
+  <select name="estado" required>
+    {% set opciones = ["Preparado", "En tránsito", "En reparto", "Entregado"] %}
+    {% for op in opciones %}
+      <option value="{{ op }}" {% if envio.estado == op %}selected{% endif %}>{{ op }}</option>
+    {% endfor %}
+  </select><br><br>
+
+  <label>Fecha (YYYY-MM-DD):</label><br>
+  <input type="date" name="fecha" value="{{ envio.fecha }}" required><br><br>
+
+  <label>Nueva imagen (opcional):</label><br>
+  <input type="file" name="imagen" accept="image/*"><br><br>
+
+  <button type="submit">Guardar</button>
+
+</form>
+
+<p><a href="/envios/">Volver a la lista</a></p>
+{% endblock %}

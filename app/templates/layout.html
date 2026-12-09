@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ControlPack</title>
+
+    <link rel="icon" href="/public/favicon2.ico">
+
+    <link rel="stylesheet" href="/public/css/layout.css">
+    <link rel="stylesheet" href="/public/css/home.css">
+    <link rel="stylesheet" href="/public/css/envios.css">
+</head>
+
+<body>
+
+<header>
+    <h1>ControlPack</h1>
+
+    <nav>
+    <a href="/">
+        <img src="/public/img/logo.png" class="logo" alt="ControlPack">
+    </a>
+
+    <a href="/">Inicio</a>
+    <a href="/about">About</a>
+    <a href="/envios/">Envíos</a>
+    {% if g.current_user and g.current_user.role == "admin" %}
+    <a href="/usuarios/">Usuarios</a>
+    {% endif %}
+
+    {% if session.get("user_id") %}
+        <span>Sesión iniciada</span>
+
+        <form method="POST" action="/auth/logout" style="display:inline;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Registro</a>
+    {% endif %}
+</nav>
+
+    <hr>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+{% endwith %}
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<hr>
+
+<footer>
+    Autor: Iván Otero Rodríguez
+</footer>
+
+</body>
+</html>

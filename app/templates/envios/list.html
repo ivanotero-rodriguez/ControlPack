@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Lista de envíos</h2>
+
+{% if g.current_user %}
+  <p>Usuario actual: {{ g.current_user.username }} ({{ g.current_user.role }})</p>
+{% endif %}
+
+<p>Mostrando {{ envios|length }} envíos.</p>
+
+{% if session.get("user_id") %}
+  <a href="/envios/new" class="boton">Crear envío</a>
+{% endif %}
+
+<form method="GET" action="/envios/">
+  <input type="text" name="codigo" placeholder="Código contiene..." value="{{ filtro_codigo or '' }}">
+
+  <select name="estado">
+    <option value="">-- cualquier estado --</option>
+    {% for s in estados %}
+      <option value="{{ s }}" {% if filtro_estado == s %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Filtrar</button>
+  <a href="/envios/">Limpiar</a>
+</form>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>Imagen</th>
+    <th>Código</th>
+    <th>Destinatario</th>
+    <th>Ciudad</th>
+    <th>Estado</th>
+    <th>Fecha</th>
+    <th>Acciones</th>
+  </tr>
+
+  {% for e in envios %}
+  <tr>
+    <td>{{ e.id }}</td>
+
+    <td>
+      {% if e.filename %}
+        <img src="/assets/thumbnails/{{ e.filename }}" alt="thumb" width="80">
+      {% else %}
+      -
+      {% endif %}
+    </td>
+
+    <td>{{ e.codigo }}</td>
+    <td>{{ e.destinatario }}</td>
+    <td>{{ e.ciudad }}</td>
+    <td>{{ e.estado }}</td>
+    <td>{{ e.fecha }}</td>
+
+<td>
+  {% if session.get("user_id") %}
+    <a href="/envios/{{ e.id }}">Ver</a>
+    |
+    <a href="/envios/{{ e.id }}/edit">Editar</a>
+    |
+    <form method="POST" action="/envios/{{ e.id }}/delete" style="display:inline;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Borrar</button>
+    </form>
+  {% else %}
+    -
+  {% endif %}
+</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

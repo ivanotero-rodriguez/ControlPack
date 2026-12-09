@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Editar usuario</h2>
+
+<form method="POST" action="/usuarios/{{ usuario.id }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label>Username:</label><br>
+  <input type="text" name="username" value="{{ usuario.username }}" required><br><br>
+
+  <label>Email:</label><br>
+  <input type="email" name="email" value="{{ usuario.email }}" required><br><br>
+
+  <label>Password nueva (opcional):</label><br>
+  <input type="password" name="password"><br><br>
+
+  <button type="submit">Guardar</button>
+
+</form>
+
+<p><a href="/usuarios/">Volver a la lista</a></p>
+{% endblock %}

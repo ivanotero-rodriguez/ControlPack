@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Lista de usuarios</h2>
+
+<p>Mostrando {{ usuarios|length }} usuarios.</p>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Acciones</th>
+  </tr>
+
+  {% for u in usuarios %}
+  <tr>
+    <td>{{ u.id }}</td>
+    <td>{{ u.username }}</td>
+    <td>{{ u.email }}</td>
+
+    <td>
+      <a href="/usuarios/{{ u.id }}">Ver</a>
+      |
+      <a href="/usuarios/{{ u.id }}/edit">Editar</a>
+      |
+      <form method="POST"
+          action="/usuarios/{{ u.id }}/delete"
+          style="display:inline;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Borrar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p><a href="/usuarios/new">Crear usuario</a></p>
+{% endblock %}
